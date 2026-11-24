@@ -1,0 +1,34 @@
+digraph DF {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.7, fontname="Helvetica", compound=true];
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#1A7F91"];
+  edge [fontname="Helvetica", fontsize=9, color="#4D5B60", arrowsize=0.7];
+
+  subgraph cluster_device {
+    label="User's device (browser)"; style="rounded,filled"; fillcolor="#E3F4EA"; color="#1E5A35"; fontcolor="#1E5A35"; fontsize=12;
+    cc [label="Captain's Choice\n2 options -> activity -> timed\nprivate writing -> gentle ending"];
+    pw [label="Private writing\n(prompt + optional timer)"];
+    chk [label="On-device support check\n(support-check.js)\nstores nothing, sends nothing", fillcolor="#FFF6E5", color="#E2A33B"];
+    ls [label="Local storage on this device\nkept writing + kept stories\n(only if the user chooses)", shape=cylinder, fillcolor="#F4F7F8"];
+    sup [label="Support screen\nLifeline, 13YARN,\nKids Helpline, 000", fillcolor="#FDEDE8", color="#B5452B"];
+    consent [label="Story Studio\nconsent screen", fillcolor="#E3F2F4"];
+    win [label="Story Studio\nshort win (max 300 chars)", fillcolor="#E3F2F4"];
+  }
+  subgraph cluster_server {
+    label="Quiet Wins server (studio-owned)"; style="rounded,filled"; fillcolor="#EEF3F4"; color="#14555F"; fontcolor="#14555F"; fontsize=12;
+    api [label="POST /api/story\nadult + consent required\nrate limits"];
+    safe [label="Input safety check\n-> retrieval (approved content)\n-> prompt -> output check"];
+    lib [label="Content library\n(sample until approved)", shape=cylinder, fillcolor="#F4F7F8"];
+    log [label="Safety log (memory)\ntype + time only\nno user text, 90 days", shape=cylinder, fillcolor="#F4F7F8"];
+  }
+  ai [label="AI provider (optional)\nonly with a confirmed paid,\nno-training account\n(demo mode otherwise)", fillcolor="#FFFFFF", color="#3D405B", style="rounded,dashed"];
+
+  cc -> chk [label="on finish"]; pw -> chk [label="on keep"];
+  chk -> sup [label="if needed"];
+  cc -> ls [label="Keep"]; pw -> ls [label="Keep"];
+  cc -> consent [label="optional gift"]; consent -> win [label="I agree"];
+  win -> chk [style=dashed, label="checked first"];
+  win -> api [label="only text that\nleaves the device", color="#1A7F91", fontcolor="#1A7F91", penwidth=1.6];
+  api -> safe; safe -> lib [dir=both, label="read"]; safe -> log [label="type + time"];
+  safe -> ai [label="win + approved notes", style=dashed]; 
+  safe -> win [label="labelled story", color="#1A7F91", fontcolor="#1A7F91", constraint=false];
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quiet Wins Admin</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+<div class="wrap">
+  <header class="top">
+    <div><p class="brand">Quiet Wins prototype</p><h1>Studio admin</h1></div>
+    <nav class="links" aria-label="Admin"><button type="button" id="logout" hidden>Sign out</button></nav>
+  </header>
+  <div class="stripe" aria-hidden="true"></div>
+  <main id="main">
+    <section id="login" class="card narrow">
+      <h2>Sign in</h2>
+      <form id="login-form">
+        <label class="field" for="admin-code">Admin code</label>
+        <input type="password" id="admin-code" autocomplete="current-password">
+        <div class="alert err" id="login-err" role="alert" hidden>That code is not right.</div>
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="panel" hidden>
+      <div class="tabs" role="tablist">
+        <button role="tab" type="button" data-tab="overview" aria-selected="true">Overview</button>
+        <button role="tab" type="button" data-tab="content" aria-selected="false">Content library</button>
+        <button role="tab" type="button" data-tab="events" aria-selected="false">Safety &amp; reports</button>
+      </div>
+
+      <div id="tab-overview" class="tab">
+        <p class="hint" id="ov-sub"></p>
+        <div class="kpis" id="kpis"></div>
+        <h3>Performance and cost (evidence for NFR7 and the budget)</h3>
+        <table class="data" id="perf"></table>
+        <p class="hint">Figures reset when the server restarts. Cost is estimated from the token counts the AI service reports and the prices in the settings.</p>
+      </div>
+
+      <div id="tab-content" class="tab" hidden>
+        <p>Only <strong>approved</strong> items are used once sample content is switched off. <strong>Sample</strong> items were written by Group 13 as placeholders. Set an item to <strong>retired</strong> to stop it being used.</p>
+        <div class="alert warn" id="content-note" hidden></div>
+        <div class="overflow"><table class="data" id="content-table"></table></div>
+        <h3>Add a new item</h3>
+        <form id="add-form" class="card">
+          <div class="grid2">
+            <div><label class="field" for="add-type">Type</label>
+              <select id="add-type"><option value="proverb">Proverb or symbol</option><option value="world">World note (canon)</option></select></div>
+            <div><label class="field" for="add-title">Title</label><input type="text" id="add-title" required></div>
+          </div>
+          <label class="field mt8" for="add-text">Text</label><textarea id="add-text" required></textarea>
+          <label class="field mt8" for="add-meaning">Meaning (proverbs only)</label><input type="text" id="add-meaning">
+          <label class="field mt8" for="add-source">Source</label><input type="text" id="add-source">
+          <label class="field mt8" for="add-tags">Themes (comma separated: courage, patience, going-back, kindness, belonging, growth)</label><input type="text" id="add-tags">
+          <button class="btn primary" type="submit">Add as draft</button>
+          <div class="alert" id="add-msg" role="status" hidden></div>
+        </form>
+      </div>
+
+      <div id="tab-events" class="tab" hidden>
+        <p>Safety events record only the <strong>type</strong> of issue and the time, never what the user wrote. Reported stories include the AI story text so you can review it.</p>
+        <div id="events"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="edit-dialog" aria-labelledby="edit-title">
+  <form id="edit-form" method="dialog">
+    <h2 id="edit-title" class="h-sm">Edit item</h2>
+    <label class="field" for="e-title">Title</label><input type="text" id="e-title">
+    <label class="field mt8" for="e-text">Text</label><textarea id="e-text"></textarea>
+    <label class="field mt8" for="e-meaning">Meaning</label><input type="text" id="e-meaning">
+    <label class="field mt8" for="e-source">Source</label><input type="text" id="e-source">
+    <div class="row mt14">
+      <button type="button" class="btn ghost" id="e-cancel">Cancel</button>
+      <button type="submit" class="btn primary">Save changes</button>
+    </div>
+  </form>
+</dialog>
+<script src="/js/admin.js"></script>
+</body>
+</html>

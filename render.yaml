@@ -1,0 +1,31 @@
+# Render Blueprint (optional). The step-by-step guide in docs/DEPLOY_RENDER.md uses the
+# normal dashboard instead, which is easier the first time.
+services:
+  - type: web
+    name: quiet-wins-prototype
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: AI_PROVIDER
+        value: mock
+      - key: AI_PAID_TIER_CONFIRMED
+        value: "false"
+      - key: HOSTING_LOCATION
+        value: Render (Singapore)
+      - key: FALLBACK_PROVIDER
+        value: mock
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ACCESS_CODE
+        sync: false
+      - key: ADMIN_CODE
+        sync: false
+      - key: ALLOW_SAMPLE_CONTENT
+        value: "true"
+      - key: DAILY_STORY_LIMIT
+        value: "300"

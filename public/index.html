@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quiet Wins: a private creative space by Parallel Universe Studios. Captain's Choice, private writing and the Story Studio.">
+<meta name="theme-color" content="#14555F">
+<title>Quiet Wins – Creative Space</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314555F'/%3E%3Cpath d='M18 44c4-14 10-22 14-26 4 4 10 12 14 26' stroke='%23E2A33B' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+  <header class="top">
+    <div>
+      <p class="brand">Quiet Wins</p>
+      <h1>Creative Space</h1>
+    </div>
+    <nav class="links" aria-label="Quiet Wins">
+      <button type="button" id="nav-home" hidden>Home</button>
+      <button type="button" id="nav-support" class="support-link">Support</button>
+      <button type="button" id="nav-privacy">Privacy</button>
+    </nav>
+  </header>
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="demo-banner" id="demo-banner" hidden>Prototype with sample content. Story Studio is in demo mode: stories are written from templates and nothing is sent to an AI service.</div>
+
+  <main id="main">
+    <div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+    <!-- Welcome: adults only, privacy promise -->
+    <section id="s-welcome" data-screen>
+      <p class="step">Welcome</p>
+      <h2 tabindex="-1">A quiet space for small wins</h2>
+      <p>Take a small step when your energy is low, write privately, or turn a small win into a short story from the Quiet Wins world.</p>
+      <div class="card promise">
+        <h3 class="m0">Our privacy promise</h3>
+        <ul class="ticks">
+          <li>Your private writing stays on this device. It is never sent anywhere or analysed.</li>
+          <li>Nothing is saved unless you choose to keep it, and you can delete it any time.</li>
+          <li>The Story Studio is the only part that sends words, and it asks you first.</li>
+        </ul>
+      </div>
+      <form id="welcome-form" novalidate>
+        <div class="card" id="code-card" hidden>
+          <label class="field" for="access-code">Tester access code</label>
+          <input type="password" id="access-code" autocomplete="off" aria-describedby="code-hint">
+          <p class="hint mt6 m0b" id="code-hint">This test version is private. Ask the Group 13 team for the code.</p>
+        </div>
+        <div class="card">
+          <label class="check"><input type="checkbox" id="adult"> <span>I am 18 or older</span></label>
+          <p class="hint mt6 m0b">This prototype is for adults only while it is being tested.</p>
+        </div>
+        <div class="alert err" id="welcome-error" role="alert" hidden></div>
+        <button type="submit" class="btn primary">Continue</button>
+      </form>
+      <p class="hint center mt12">Quiet Wins is a creative space. It is not a counselling or crisis service.</p>
+    </section>
+
+    <!-- Home: three experiences -->
+    <section id="s-home" data-screen hidden>
+      <p class="step">What would you like to do?</p>
+      <h2 tabindex="-1">Choose one, or just look around</h2>
+      <button type="button" class="home-card" id="go-captain">
+        <span class="hc-title">⚓ Captain’s Choice</span>
+        <span class="hc-text">Low on energy? Pick one of two small, manageable things.</span>
+        <span class="tag-private">No AI · stays on this device</span>
+      </button>
+      <button type="button" class="home-card" id="go-private">
+        <span class="hc-title">✎ Private writing</span>
+        <span class="hc-text">Write just for you, with an optional prompt and timer.</span>
+        <span class="tag-private">No AI · stays on this device</span>
+      </button>
+      <button type="button" class="home-card" id="go-studio">
+        <span class="hc-title">✦ Story Studio</span>
+        <span class="hc-text">Turn a small win into a short Quiet Wins story with a Ghanaian proverb.</span>
+        <span class="tag-ai">Uses AI · asks you first</span>
+      </button>
+      <button type="button" class="btn link" id="go-saved">My saved writing and stories</button>
+    </section>
+
+    <!-- Captain's Choice: exactly two options -->
+    <section id="s-cc-choose" data-screen hidden>
+      <p class="step">Captain’s Choice</p>
+      <h2 tabindex="-1">When energy is low, small is enough</h2>
+      <p>Here are two small things. Pick the one that feels most manageable right now.</p>
+      <div id="cc-options" class="choices"></div>
+      <button type="button" class="btn ghost" id="cc-shuffle">Show me two different ones</button>
+      <button type="button" class="btn link" id="cc-not-today">Not today</button>
+    </section>
+
+    <!-- Captain's Choice: the activity -->
+    <section id="s-cc-activity" data-screen hidden>
+      <p class="step">Captain’s Choice · your small thing</p>
+      <h2 tabindex="-1" id="act-title"></h2>
+      <p id="act-text"></p>
+      <div class="card timer-card">
+        <div class="timer" id="act-timer" aria-hidden="true">0:00</div>
+        <div class="row">
+          <button type="button" class="btn ghost" id="act-timer-btn">Start timer</button>
+          <button type="button" class="btn primary" id="act-done">I’m done</button>
+        </div>
+        <p class="hint mt8 m0b">The timer is only a guide. Stop whenever you like.</p>
+      </div>
+    </section>
+
+    <!-- Captain's Choice: private timed writing prompt -->
+    <section id="s-cc-write" data-screen hidden>
+      <p class="step">Captain’s Choice · a few quiet minutes</p>
+      <h2 tabindex="-1" id="ccw-prompt"></h2>
+      <p class="private-note">🔒 Just for you. This stays on this device. It is not sent or analysed.</p>
+      <label class="visually-hidden" for="ccw-text">Your private writing</label>
+      <textarea id="ccw-text" class="tall"></textarea>
+      <div class="card timer-card">
+        <div class="timer" id="ccw-timer" aria-hidden="true">0:00</div>
+        <div class="row">
+          <button type="button" class="btn ghost" id="ccw-timer-btn">Start timer</button>
+          <button type="button" class="btn primary" id="ccw-done">I’m finished</button>
+        </div>
+        <p class="hint mt8 m0b">Write as much or as little as you like. There is no wrong answer.</p>
+      </div>
+    </section>
+
+    <!-- Captain's Choice: gentle ending -->
+    <section id="s-cc-end" data-screen hidden>
+      <p class="step">Captain’s Choice · done</p>
+      <h2 tabindex="-1" id="end-text"></h2>
+      <aside class="proverb" aria-label="A proverb for the road">
+        <p class="ptitle" id="end-pv-title"></p>
+        <p class="ptext" id="end-pv-text"></p>
+        <p class="meaning" id="end-pv-meaning"></p>
+        <p class="src"><span id="end-pv-source"></span> <span class="status" id="end-pv-status"></span></p>
+      </aside>
+      <div class="card" id="end-keep-card">
+        <p class="m0b"><strong>What would you like to do with your writing?</strong></p>
+        <div class="row mt8">
+          <button type="button" class="btn ghost" id="end-keep">Keep it on this device</button>
+          <button type="button" class="btn ghost" id="end-letgo">Let it go</button>
+        </div>
+      </div>
+      <div class="alert ok" id="end-msg" role="status" hidden></div>
+      <div class="card gift">
+        <p class="m0b"><strong>A creative gift, if you’d like one</strong></p>
+        <p class="hint">Story Studio can turn today’s small win into a short Quiet Wins story. It uses AI and asks you first. Your private writing is never included.</p>
+        <button type="button" class="btn ghost" id="end-gift">Make me a story</button>
+      </div>
+      <button type="button" class="btn primary" id="end-home">Back to home</button>
+    </section>
+
+    <!-- Private writing space -->
+    <section id="s-private" data-screen hidden>
+      <p class="step">Private writing</p>
+      <h2 tabindex="-1">Write just for you</h2>
+      <p class="private-note">🔒 This stays on this device. It is never sent or analysed, and it is only saved if you press “Keep on this device”.</p>
+      <div class="card prompt-card">
+        <p class="hint m0b">Optional prompt</p>
+        <p class="prompt-text" id="pw-prompt"></p>
+        <button type="button" class="small-btn" id="pw-new-prompt">Another prompt</button>
+      </div>
+      <label class="visually-hidden" for="pw-text">Your private writing</label>
+      <textarea id="pw-text" class="tall"></textarea>
+      <div class="card timer-card">
+        <fieldset class="m0b">
+          <legend>Optional timer</legend>
+          <div class="chips" id="pw-minutes">
+            <label class="chip"><input type="radio" name="pwmin" value="0" checked><span>No timer</span></label>
+            <label class="chip"><input type="radio" name="pwmin" value="3"><span>3 min</span></label>
+            <label class="chip"><input type="radio" name="pwmin" value="5"><span>5 min</span></label>
+            <label class="chip"><input type="radio" name="pwmin" value="10"><span>10 min</span></label>
+          </div>
+        </fieldset>
+        <div class="timer" id="pw-timer" aria-hidden="true" hidden>0:00</div>
+        <button type="button" class="btn ghost" id="pw-timer-btn" hidden>Start timer</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn primary" id="pw-keep">Keep on this device</button>
+        <button type="button" class="btn ghost" id="pw-clear">Clear</button>
+      </div>
+      <div class="alert ok" id="pw-msg" role="status" hidden></div>
+      <button type="button" class="btn link" id="pw-saved">See my saved writing</button>
+    </section>
+
+    <!-- Story Studio: informed consent (separate choice) -->
+    <section id="s-consent" data-screen hidden>
+      <p class="step">Story Studio · before you start</p>
+      <h2 tabindex="-1">What happens to your words</h2>
+      <p>Story Studio turns a short win you type into a story. To do that, your words leave this device. Here is exactly what happens.</p>
+      <dl class="consent">
+        <dt>What is sent</dt>
+        <dd>Only the short win you type on the next screen (up to 300 characters), and the theme and voice you pick.</dd>
+        <dt>What is never sent</dt>
+        <dd>Your private writing, your name, your location or anything saved on this device.</dd>
+        <dt>Who it goes to</dt>
+        <dd>The Quiet Wins server (<span id="cs-host"></span>), then <strong id="cs-provider"></strong>. <span id="cs-provider-detail"></span></dd>
+        <dt>How it is checked</dt>
+        <dd>First on this device, then on our server, for anything unsafe or private. The story is checked again before you see it.</dd>
+        <dt>What happens afterwards</dt>
+        <dd>Our server does not keep your words once your story is returned. Safety records keep only the type of issue and the time, never your words, and are deleted after <span id="cs-days"></span> days. The story is only saved if you choose “Keep on this device”.</dd>
+      </dl>
+      <label class="check card"><input type="checkbox" id="cs-agree"> <span>I understand, and I choose to send my short win to create a story.</span></label>
+      <div class="alert err" id="cs-error" role="alert" hidden></div>
+      <button type="button" class="btn primary" id="cs-continue">Continue</button>
+      <button type="button" class="btn link" id="cs-no">No thanks, go back</button>
+    </section>
+
+    <!-- Story Studio: write -->
+    <section id="s-write" data-screen hidden>
+      <p class="step">Story Studio · step 1 of 2</p>
+      <h2 tabindex="-1">What was your quiet win?</h2>
+      <form id="write-form" novalidate>
+        <label class="field" for="win">Your quiet win (this will be sent)</label>
+        <textarea id="win" maxlength="300" aria-describedby="win-hint win-count" placeholder="For example: I took a short walk today, even though my energy was low."></textarea>
+        <div class="counter" id="win-count" aria-live="polite">0 / 300</div>
+        <p class="hint" id="win-hint">Keep it short and general. Please don’t include names or private details.</p>
+        <div class="alert warn" id="write-msg" role="alert" hidden></div>
+        <fieldset>
+          <legend>Story voice</legend>
+          <div class="chips" id="voice-chips"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Theme</legend>
+          <div class="chips" id="theme-chips"></div>
+        </fieldset>
+        <button type="submit" class="btn primary" id="create-btn">Send and create my story</button>
+      </form>
+    </section>
+
+    <!-- Loading -->
+    <section id="s-loading" data-screen hidden>
+      <div class="loading">
+        <div class="loader" aria-hidden="true"></div>
+        <h2 tabindex="-1">Writing your story…</h2>
+        <p class="hint" id="loading-step">Checking your words</p>
+      </div>
+    </section>
+
+    <!-- Story result -->
+    <section id="s-story" data-screen hidden>
+      <p class="step">Story Studio · step 2 of 2</p>
+      <h2 tabindex="-1">Your story</h2>
+      <span class="ai-chip" id="story-label">✦ Created with AI</span>
+      <article class="card story-card" aria-labelledby="story-title">
+        <h3 id="story-title"></h3>
+        <div id="story-text"></div>
+      </article>
+      <aside class="proverb" aria-label="Proverb">
+        <p class="ptitle" id="pv-title"></p>
+        <p class="orig" id="pv-orig" hidden></p>
+        <p class="ptext" id="pv-text"></p>
+        <p class="meaning"><strong>Meaning:</strong> <span id="pv-meaning"></span></p>
+        <p class="link" id="pv-link"></p>
+        <p class="src"><span id="pv-source"></span> <span class="status" id="pv-status"></span></p>
+      </aside>
+      <div class="alert ok" id="story-msg" role="status" hidden></div>
+      <div class="row">
+        <button type="button" class="btn ghost" id="listen-btn" aria-pressed="false">▶ Listen</button>
+        <button type="button" class="btn ghost" id="save-btn">Keep on this device</button>
+      </div>
+      <div class="row mt8">
+        <button type="button" class="btn ghost" id="share-btn">Share as image</button>
+        <button type="button" class="btn ghost" id="report-btn">Report story</button>
+      </div>
+      <button type="button" class="btn primary" id="story-home">Back to home</button>
+      <p class="hint center mt10">You own what you write. Your words are never used to train AI.</p>
+    </section>
+
+    <!-- Support (always reachable; also shown by the on-device check) -->
+    <section id="s-support" data-screen hidden>
+      <p class="step">Support</p>
+      <h2 tabindex="-1" id="support-title">Talk to a real person</h2>
+      <p id="support-msg"></p>
+      <div class="card help" id="support-services"></div>
+      <p class="hint" id="support-emergency"></p>
+      <p class="hint" id="support-local" hidden>This check happened only on your device. Nothing was saved or sent.</p>
+      <p class="hint" id="support-note"></p>
+      <button type="button" class="btn primary" id="support-continue">Continue</button>
+    </section>
+
+    <!-- Saved on this device -->
+    <section id="s-saved" data-screen hidden>
+      <p class="step">Saved on this device</p>
+      <h2 tabindex="-1">My saved writing and stories</h2>
+      <p class="hint">Everything here is stored only in this browser. Nothing is kept on our server.</p>
+      <h3>Private writing</h3>
+      <div id="saved-journal"></div>
+      <h3>Stories</h3>
+      <div id="saved-stories"></div>
+      <div class="row mt8">
+        <button type="button" class="btn ghost" id="export-btn">Download a copy</button>
+        <button type="button" class="btn ghost" id="delete-all-btn">Delete everything</button>
+      </div>
+      <button type="button" class="btn link" data-go="home">Back to home</button>
+    </section>
+
+    <!-- Privacy and settings -->
+    <section id="s-privacy" data-screen hidden>
+      <p class="step">Privacy</p>
+      <h2 tabindex="-1">How your information is handled</h2>
+      <h3>Captain’s Choice and private writing</h3>
+      <p>Everything you write stays on this device. It is never sent to our server or to any AI service, and it is not analysed for mood or emotion. It is saved only if you choose “Keep on this device”.</p>
+      <h3>On-device support check</h3>
+      <p>When you finish writing, this device can check for a short list of phrases that may mean you need support right now. If one appears, it shows support services. The check stores nothing and sends nothing. It does not score your mood.</p>
+      <label class="check card"><input type="checkbox" id="set-check" checked> <span>Show support information if my writing suggests I might need it (checked only on this device)</span></label>
+      <h3>Story Studio</h3>
+      <p>Only the short win you type in Story Studio is sent, after you agree on the consent screen. Our server does not keep your words. Safety records keep only the type of issue and the time.</p>
+      <h3>We do not track</h3>
+      <p>No accounts, cookies, analytics or advertising. We never record whether you contact a support service.</p>
+      <h3>Delete everything</h3>
+      <p>You can remove everything saved on this device at any time.</p>
+      <button type="button" class="btn ghost" id="privacy-delete">Delete everything on this device</button>
+      <div class="alert ok" id="privacy-msg" role="status" hidden></div>
+      <button type="button" class="btn link" id="privacy-back">Back</button>
+    </section>
+  </main>
+
+  <footer class="foot">Quiet Wins prototype v2.0 · Parallel Universe Studios with MBIS5015 Group 13 · Sample content</footer>
+</div>
+
+<dialog id="report-dialog" aria-labelledby="report-title">
+  <form method="dialog" id="report-form">
+    <h2 id="report-title" class="h-sm">Report this story</h2>
+    <p class="hint">Sending a report shares this story’s text (not your private writing) with the Quiet Wins team so they can review it.</p>
+    <label class="field" for="report-reason">Reason</label>
+    <select id="report-reason">
+      <option value="culturally_inaccurate">The cultural content seems wrong</option>
+      <option value="upsetting">It is upsetting or inappropriate</option>
+      <option value="off_topic">It doesn’t match my win</option>
+      <option value="other">Something else</option>
+    </select>
+    <div class="row mt14">
+      <button type="button" class="btn ghost" id="report-cancel">Cancel</button>
+      <button type="submit" class="btn primary" value="send">Send report</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/js/support-check.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

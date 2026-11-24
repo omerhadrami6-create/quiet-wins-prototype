@@ -1,0 +1,625 @@
+{
+  "_about": "Approved content library. Every item has a status. Only 'approved' items are used once ALLOW_SAMPLE_CONTENT=false. Items marked 'sample' are placeholders written by Group 13. Parallel Universe Studios and its cultural reviewer must approve, edit or retire them before any pilot. No unpublished manuscript, music, artwork or character content is included. The name Akua Saaboa (the author's pen name and a character in the novel) is deliberately not used.",
+  "themes": [
+    {
+      "id": "courage",
+      "label": "Courage"
+    },
+    {
+      "id": "patience",
+      "label": "Patience"
+    },
+    {
+      "id": "going-back",
+      "label": "Going back for what matters"
+    },
+    {
+      "id": "kindness",
+      "label": "Kindness"
+    },
+    {
+      "id": "belonging",
+      "label": "Belonging"
+    },
+    {
+      "id": "growth",
+      "label": "Growing step by step"
+    }
+  ],
+  "voices": [
+    {
+      "id": "storyteller",
+      "label": "The Storyteller",
+      "description": "A warm narrator who tells your win as a short tale.",
+      "status": "approved",
+      "instruction": "Write as a warm, calm storyteller narrating a short tale in the second person (\"you\")."
+    },
+    {
+      "id": "letter",
+      "label": "A letter to you",
+      "description": "A gentle letter from the Quiet Wins world.",
+      "status": "approved",
+      "instruction": "Write as a short, gentle letter addressed to the reader, beginning with \"Dear quiet one,\"."
+    },
+    {
+      "id": "character",
+      "label": "A Quiet Wins character",
+      "description": "Coming once the studio approves its characters.",
+      "status": "draft",
+      "instruction": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "w1",
+      "type": "world",
+      "title": "Quiet strength",
+      "status": "sample",
+      "text": "In the Quiet Wins world, strength is not always loud. Small, brave acts count, even when nobody else notices them.",
+      "tags": [
+        "courage",
+        "patience",
+        "going-back",
+        "kindness",
+        "belonging",
+        "growth"
+      ],
+      "keywords": [
+        "quiet",
+        "brave",
+        "small",
+        "shy",
+        "nervous",
+        "alone"
+      ],
+      "source": "Team-written placeholder based on the public Quiet Wins website (‘celebrates quiet strength’). To be replaced with approved canon."
+    },
+    {
+      "id": "w2",
+      "type": "world",
+      "title": "The storm",
+      "status": "sample",
+      "text": "The storm stands for the noise, pressure and doubt a quiet person carries inside, the feeling that makes a small step feel enormous.",
+      "tags": [
+        "courage",
+        "growth"
+      ],
+      "keywords": [
+        "scared",
+        "afraid",
+        "nervous",
+        "pressure",
+        "shaking",
+        "anxious",
+        "worried",
+        "doubt",
+        "loud"
+      ],
+      "source": "Team-written placeholder inspired by the novel’s title, The Storm and the Statue. To be replaced with approved canon."
+    },
+    {
+      "id": "w3",
+      "type": "world",
+      "title": "The statue",
+      "status": "sample",
+      "text": "The statue stands for steadiness: staying calm, rooted and still while the storm passes, and still being there when the sky clears.",
+      "tags": [
+        "patience",
+        "courage",
+        "growth"
+      ],
+      "keywords": [
+        "calm",
+        "wait",
+        "waited",
+        "steady",
+        "still",
+        "stayed",
+        "kept going",
+        "patient"
+      ],
+      "source": "Team-written placeholder inspired by the novel’s title, The Storm and the Statue. To be replaced with approved canon."
+    },
+    {
+      "id": "w4",
+      "type": "world",
+      "title": "What a quiet win is",
+      "status": "sample",
+      "text": "A quiet win is a small personal victory that matters deeply to the person who earned it, like speaking up, trying again, or being kind when it was hard.",
+      "tags": [
+        "courage",
+        "patience",
+        "going-back",
+        "kindness",
+        "belonging",
+        "growth"
+      ],
+      "keywords": [
+        "finally",
+        "first time",
+        "tried",
+        "managed",
+        "did it"
+      ],
+      "source": "Team-written placeholder based on the Quiet Wins community idea on the public website. To be replaced with approved canon."
+    },
+    {
+      "id": "w5",
+      "type": "world",
+      "title": "The steady drum",
+      "status": "sample",
+      "text": "Music inspired by Ghanaian heritage runs through the Quiet Wins world, like a steady drumbeat that reminds you to keep moving, one beat at a time.",
+      "tags": [
+        "growth",
+        "belonging",
+        "patience"
+      ],
+      "keywords": [
+        "music",
+        "practice",
+        "practised",
+        "song",
+        "dance",
+        "rhythm",
+        "every day"
+      ],
+      "source": "Team-written placeholder based on the studio’s Ghanaian-inspired music (public website). To be replaced with approved canon."
+    },
+    {
+      "id": "w6",
+      "type": "world",
+      "title": "The circle of quiet wins",
+      "status": "sample",
+      "text": "The Quiet Wins community is a circle where people share small wins without judging, and every story makes the circle a little warmer.",
+      "tags": [
+        "belonging",
+        "kindness"
+      ],
+      "keywords": [
+        "friend",
+        "friends",
+        "class",
+        "team",
+        "family",
+        "group",
+        "helped",
+        "joined",
+        "talked"
+      ],
+      "source": "Team-written placeholder based on the Quiet Wins community described on the public website. To be replaced with approved canon."
+    },
+    {
+      "id": "p1",
+      "type": "proverb",
+      "title": "Sankofa",
+      "status": "sample",
+      "original": "Se wo were fi na wosankofa a yenkyi.",
+      "text": "It is not wrong to go back for that which you have forgotten.",
+      "meaning": "Looking back to reclaim what matters, a lesson, a part of yourself or something you once loved, is a way of moving forward.",
+      "tags": [
+        "going-back",
+        "growth"
+      ],
+      "keywords": [
+        "again",
+        "back",
+        "returned",
+        "remembered",
+        "forgot",
+        "old",
+        "used to"
+      ],
+      "source": "Akan proverb and Adinkra symbol (Ghana), as commonly published. Wording and meaning to be confirmed by the studio’s cultural reviewer.",
+      "lesson": "looking back for what matters is a way of moving forward"
+    },
+    {
+      "id": "p2",
+      "type": "proverb",
+      "title": "Dwennimmen (ram’s horns)",
+      "status": "sample",
+      "text": "Dwennimmen, the ram’s horns.",
+      "meaning": "A symbol of strength and humility together: being strong does not mean being loud.",
+      "tags": [
+        "courage",
+        "patience"
+      ],
+      "keywords": [
+        "quiet",
+        "humble",
+        "spoke",
+        "stood up",
+        "strong",
+        "brave"
+      ],
+      "source": "Adinkra symbol (Akan, Ghana), meaning as commonly published. To be confirmed by the studio’s cultural reviewer.",
+      "lesson": "being strong does not mean being loud"
+    },
+    {
+      "id": "p3",
+      "type": "proverb",
+      "title": "Aya (the fern)",
+      "status": "sample",
+      "text": "Aya, the fern.",
+      "meaning": "A symbol of endurance and resourcefulness: the fern can grow in hard places.",
+      "tags": [
+        "courage",
+        "growth"
+      ],
+      "keywords": [
+        "hard",
+        "difficult",
+        "tough",
+        "kept going",
+        "didn't give up",
+        "tried"
+      ],
+      "source": "Adinkra symbol (Akan, Ghana), meaning as commonly published. To be confirmed by the studio’s cultural reviewer.",
+      "lesson": "you can grow even in hard places"
+    },
+    {
+      "id": "p4",
+      "type": "proverb",
+      "title": "Nkyinkyim (the twisting path)",
+      "status": "sample",
+      "text": "Nkyinkyim, the twisting path.",
+      "meaning": "A symbol of initiative and adaptability: life’s journey is rarely straight, and that is all right.",
+      "tags": [
+        "growth",
+        "patience"
+      ],
+      "keywords": [
+        "changed",
+        "new",
+        "different",
+        "started",
+        "moved",
+        "path",
+        "journey"
+      ],
+      "source": "Adinkra symbol (Akan, Ghana), meaning as commonly published. To be confirmed by the studio’s cultural reviewer.",
+      "lesson": "the path does not have to be straight to lead somewhere good"
+    },
+    {
+      "id": "p5",
+      "type": "proverb",
+      "title": "Mate masie (what I hear, I keep)",
+      "status": "sample",
+      "text": "Mate masie: what I hear, I keep.",
+      "meaning": "A symbol of wisdom and careful listening: understanding grows from what we take to heart.",
+      "tags": [
+        "patience",
+        "growth",
+        "kindness"
+      ],
+      "keywords": [
+        "listened",
+        "learned",
+        "learnt",
+        "asked",
+        "question",
+        "study",
+        "studied",
+        "understood"
+      ],
+      "source": "Adinkra symbol (Akan, Ghana), meaning as commonly published. To be confirmed by the studio’s cultural reviewer.",
+      "lesson": "what we take to heart helps us grow"
+    },
+    {
+      "id": "p6",
+      "type": "proverb",
+      "title": "Akoma (the heart)",
+      "status": "sample",
+      "text": "Akoma, the heart.",
+      "meaning": "A symbol of patience and tolerance, a reminder to take heart.",
+      "tags": [
+        "patience",
+        "kindness"
+      ],
+      "keywords": [
+        "waited",
+        "patient",
+        "calm",
+        "forgave",
+        "kind",
+        "listened"
+      ],
+      "source": "Adinkra symbol (Akan, Ghana), meaning as commonly published. To be confirmed by the studio’s cultural reviewer.",
+      "lesson": "patience takes heart"
+    },
+    {
+      "id": "p7",
+      "type": "proverb",
+      "title": "Little by little",
+      "status": "sample",
+      "text": "Little by little, the chicken drinks water.",
+      "meaning": "Small, steady steps add up. Progress does not have to be fast to be real.",
+      "tags": [
+        "patience",
+        "growth"
+      ],
+      "keywords": [
+        "every day",
+        "slowly",
+        "practice",
+        "practised",
+        "step",
+        "bit by bit",
+        "small"
+      ],
+      "source": "Akan proverb (Ghana) as commonly published in English. Original wording and meaning to be confirmed by the studio’s cultural reviewer.",
+      "lesson": "small, steady steps add up"
+    },
+    {
+      "id": "p8",
+      "type": "proverb",
+      "title": "Ese ne tekrema (teeth and tongue)",
+      "status": "sample",
+      "text": "Ese ne tekrema, the teeth and the tongue.",
+      "meaning": "A symbol of friendship and working together: teeth and tongue sometimes bump into each other, yet they need each other.",
+      "tags": [
+        "belonging",
+        "kindness"
+      ],
+      "keywords": [
+        "friend",
+        "friends",
+        "sorry",
+        "argument",
+        "together",
+        "team",
+        "sister",
+        "brother"
+      ],
+      "source": "Adinkra symbol (Akan, Ghana), meaning as commonly published. To be confirmed by the studio’s cultural reviewer.",
+      "lesson": "we need each other, even when we sometimes bump into each other"
+    },
+    {
+      "id": "p9",
+      "type": "proverb",
+      "title": "Boa me na me mmoa wo",
+      "status": "sample",
+      "text": "Boa me na me mmoa wo: help me, and let me help you.",
+      "meaning": "A symbol of cooperation: we grow stronger when we help each other.",
+      "tags": [
+        "kindness",
+        "belonging"
+      ],
+      "keywords": [
+        "helped",
+        "help",
+        "shared",
+        "volunteered",
+        "supported",
+        "together"
+      ],
+      "source": "Adinkra symbol (Akan, Ghana), meaning as commonly published. To be confirmed by the studio’s cultural reviewer.",
+      "lesson": "we grow stronger when we help each other"
+    },
+    {
+      "id": "p10",
+      "type": "proverb",
+      "title": "Fawohodie",
+      "status": "sample",
+      "text": "Fawohodie, independence.",
+      "meaning": "A symbol of freedom and independence: the courage to take your own step.",
+      "tags": [
+        "courage",
+        "growth"
+      ],
+      "keywords": [
+        "myself",
+        "on my own",
+        "alone",
+        "first time",
+        "decided",
+        "chose"
+      ],
+      "source": "Adinkra symbol (Akan, Ghana), meaning as commonly published. To be confirmed by the studio’s cultural reviewer.",
+      "lesson": "it takes courage to take your own step"
+    },
+    {
+      "id": "a1",
+      "type": "activity",
+      "group": "move",
+      "kind": "activity",
+      "title": "A five-minute walk",
+      "text": "Step outside or walk around the room. Go gently and notice three things you can see or hear.",
+      "minutes": 5,
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "a2",
+      "type": "activity",
+      "group": "move",
+      "kind": "activity",
+      "title": "Stretch for three minutes",
+      "text": "Sit or stand comfortably. Slowly stretch your arms, shoulders and neck. Breathe out as you stretch.",
+      "minutes": 3,
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "a3",
+      "type": "activity",
+      "group": "calm",
+      "kind": "activity",
+      "title": "A glass of water by the window",
+      "text": "Pour a glass of water and drink it slowly while looking outside.",
+      "minutes": 3,
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "a4",
+      "type": "activity",
+      "group": "calm",
+      "kind": "activity",
+      "title": "One song, just listening",
+      "text": "Play one song you like and simply listen to it, start to finish.",
+      "minutes": 4,
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "a5",
+      "type": "activity",
+      "group": "write",
+      "kind": "write",
+      "title": "Five minutes of writing",
+      "text": "Write whatever comes, just for you. It stays on this device.",
+      "minutes": 5,
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "a6",
+      "type": "activity",
+      "group": "write",
+      "kind": "write",
+      "title": "Three short lines",
+      "text": "Write three short lines about today. That is all.",
+      "minutes": 3,
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "a7",
+      "type": "activity",
+      "group": "create",
+      "kind": "story",
+      "title": "A short story about a small win",
+      "text": "Turn a small win into a short Quiet Wins story with a proverb. This uses Story Studio and asks you first.",
+      "minutes": 3,
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "q1",
+      "type": "prompt",
+      "title": "Writing prompt",
+      "text": "What is one small thing you noticed just now?",
+      "after": [
+        "move",
+        "calm"
+      ],
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "q2",
+      "type": "prompt",
+      "title": "Writing prompt",
+      "text": "Write about a sound, a smell or a colour from today.",
+      "after": [
+        "move",
+        "calm",
+        "write"
+      ],
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "q3",
+      "type": "prompt",
+      "title": "Writing prompt",
+      "text": "What is one thing you did today that took a little courage?",
+      "after": [
+        "write",
+        "move",
+        "calm"
+      ],
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "q4",
+      "type": "prompt",
+      "title": "Writing prompt",
+      "text": "What would you like to carry into tomorrow?",
+      "after": [
+        "write",
+        "calm"
+      ],
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "q5",
+      "type": "prompt",
+      "title": "Writing prompt",
+      "text": "Who or what made today a little easier?",
+      "after": [
+        "write",
+        "move",
+        "calm"
+      ],
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "e1",
+      "type": "ending",
+      "title": "Gentle ending",
+      "text": "You chose one small thing and you did it. That counts.",
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "e2",
+      "type": "ending",
+      "title": "Gentle ending",
+      "text": "Small steps are still steps. Go gently for the rest of the day.",
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "e3",
+      "type": "ending",
+      "title": "Gentle ending",
+      "text": "Thank you for taking a few minutes for yourself.",
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    },
+    {
+      "id": "e4",
+      "type": "ending",
+      "title": "Gentle ending",
+      "text": "A quiet win is still a win.",
+      "status": "sample",
+      "tags": [],
+      "keywords": [],
+      "source": "Team-written placeholder. To be reviewed and approved by Parallel Universe Studios."
+    }
+  ]
+}

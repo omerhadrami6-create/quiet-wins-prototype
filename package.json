@@ -1,0 +1,23 @@
+{
+  "name": "quiet-wins-prototype",
+  "version": "2.0.0",
+  "description": "Quiet Wins prototype v2 for Parallel Universe Studios (MBIS5015 Group 13): Captain's Choice, private on-device writing, and an optional, consent-based Story Studio.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js",
+    "redteam": "node scripts/redteam.js",
+    "loadtest": "node scripts/loadtest.js",
+    "privacy-check": "node scripts/privacy-check.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
