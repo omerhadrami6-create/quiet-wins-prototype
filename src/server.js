@@ -106,7 +106,7 @@ function createApp(cfg = getConfig(), deps = {}) {
   app.get("/api/admin/summary", requireAdmin, (req, res) => res.json({ ...store.summary(), provider: cfg.provider, fallbackProvider: cfg.fallbackProvider,
     model: cfg[cfg.provider] ? cfg[cfg.provider].model : "demo-template", allowSampleContent: cfg.allowSample, dailyLimit: cfg.dailyLimit,
     liveAi: cfg.provider !== "mock" && isConfigured(cfg.provider, cfg), paidTierConfirmed: cfg.paidTierConfirmed }));
-  app.get("/api/admin/content", requireAdmin, (req, res) => res.json({ voices: library.data.voices, themes: library.themes(), items: library.items() }));
+  app.get("/api/admin/content", requireAdmin, (req, res) => res.json({ voices: library.data.voices, themes: library.themes(), items: library.items(), editsPersist: library.editsPersist }));
   app.patch("/api/admin/content/:id", requireAdmin, (req, res) => {
     try { const it = library.update(req.params.id, req.body || {}, "studio-admin"); return it ? res.json(it) : res.status(404).json({ error: "Not found" }); }
     catch (e) { res.status(400).json({ error: e.message }); }
@@ -134,9 +134,12 @@ function createApp(cfg = getConfig(), deps = {}) {
   return app;
 }
 
+// One app instance, built from the settings. Vercel (and similar hosts) import this file and use the
+// exported app; running "npm start" locally (or on Render) starts a normal server instead.
+const app = createApp(getConfig());
+
 if (require.main === module) {
-  const cfg = getConfig();
-  const app = createApp(cfg);
+  const cfg = app.locals.cfg;
   app.listen(cfg.port, () => {
     const ready = isConfigured(cfg.provider, cfg);
     console.log(`\n  Quiet Wins prototype is running at http://localhost:${cfg.port}`);
@@ -149,4 +152,5 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createApp };
+module.exports = app;            // the default export Vercel looks for
+module.exports.createApp = createApp; // used by the tests and scripts

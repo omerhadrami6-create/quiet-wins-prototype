@@ -9,7 +9,13 @@ class Library {
   constructor(file, { allowSample = true } = {}) {
     this.file = file;
     this.allowSample = allowSample;
-    this.data = JSON.parse(fs.readFileSync(file, "utf8"));
+    let raw;
+    try { raw = fs.readFileSync(file, "utf8"); }
+    // On serverless hosts (e.g. Vercel) the file is bundled through this require instead.
+    catch { raw = JSON.stringify(require("../data/library.json")); }
+    this.data = JSON.parse(raw);
+    // Serverless hosts have a read-only disk: admin edits last only until the instance restarts.
+    this.editsPersist = !process.env.VERCEL;
   }
 
   save() {

@@ -64,7 +64,8 @@ The full walkthrough, and what is functional versus simulated, is in [docs/JOURN
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Design decisions; data-flow diagram in `docs/diagrams/` |
 | [docs/TRACEABILITY.md](docs/TRACEABILITY.md) | Each requirement and client feedback point → code → evidence |
 | [docs/TESTING_KIT.md](docs/TESTING_KIT.md) | Usability test plan, measures and cultural review checklist |
-| [docs/DEPLOY_RENDER.md](docs/DEPLOY_RENDER.md) | Putting it online |
+| [docs/DEPLOY_VERCEL.md](docs/DEPLOY_VERCEL.md) | Putting it online with Vercel (free, no card, server in Sydney). Used for the live prototype |
+| [docs/DEPLOY_RENDER.md](docs/DEPLOY_RENDER.md) | Alternative host (Render; now asks for a card to verify the account) |
 | [docs/GEMINI_KEY.md](docs/GEMINI_KEY.md) | Connecting a paid AI account, only when approved |
 
 ## 6. Settings (`.env`)

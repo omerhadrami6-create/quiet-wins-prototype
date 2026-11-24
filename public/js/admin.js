@@ -86,6 +86,11 @@
     const approved = items.filter((i) => i.status === "approved").length;
     $("content-note").hidden = approved > 0;
     $("content-note").textContent = "No items are approved yet. The app is using team-written sample content. Review each item with the cultural reviewer and set it to “approved”.";
+    if (data.editsPersist === false) {
+      $("content-note").hidden = false;
+      $("content-note").textContent = (approved > 0 ? "" : $("content-note").textContent + " ") +
+        "Note: this host has a read-only disk, so changes made here are temporary. To make a change permanent, edit data/library.json on GitHub.";
+    }
   }
   const dlg = $("edit-dialog"); let editing = null;
   function edit(it) {

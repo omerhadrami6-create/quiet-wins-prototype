@@ -8,7 +8,7 @@ This pack lets another development team, such as the KOI app team or a contracto
 |---|---|
 | Source code (server, screens, admin, tests, scripts) | This folder |
 | Setup and running instructions | `README.md` |
-| Putting it online | `docs/DEPLOY_RENDER.md` |
+| Putting it online | `docs/DEPLOY_VERCEL.md` (live prototype); `docs/DEPLOY_RENDER.md` (alternative) |
 | Architecture and design decisions | `docs/ARCHITECTURE.md` |
 | Data-flow diagram | `docs/diagrams/dataflow.png` (source: `dataflow.dot`) |
 | API and module specification | `docs/API.md` |
@@ -48,7 +48,8 @@ This pack lets another development team, such as the KOI app team or a contracto
 |---|---|---|---|
 | Node.js (20 or newer) | Runs the server | Free | Open source |
 | Express 5 | Web server library (the only runtime dependency) | Free | MIT licence |
-| Render, free web service | Hosting for testing | $0. Sleeps after 15 minutes idle; 750 free hours a month | Render terms; no Australian region |
+| Vercel, Hobby plan | Hosting for the live prototype (server in Sydney) | $0; no card required; personal and non-commercial use | Vercel terms |
+| Render, free web service | Alternative hosting | $0. Sleeps after 15 minutes idle; 750 free hours a month | Render terms; no Australian region |
 | Render, paid instance | Pilot hosting that doesn’t sleep | From about USD 7 a month (studio to confirm current pricing) | Render terms |
 | Google Gemini API, **paid tier** (optional) | Story Studio writing | 2.5 Flash-Lite was about USD 0.10 per million input tokens and USD 0.40 per million output tokens (third-party summary, October 2026). About USD 0.0003 a story, or about USD 3 per 10,000 stories. Confirm on Google’s pricing page | Gemini API Additional Terms: no training on paid tier; 55-day abuse-monitoring retention |
 | Browser speech (Listen) | Narration | Free | Built into the browser |
