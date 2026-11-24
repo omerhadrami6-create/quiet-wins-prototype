@@ -1,6 +1,6 @@
 # Privacy check report (browser test)
 
-- **Run:** 2026-11-11 12:55 UTC, Chromium, phone-sized screen, demo mode
+- **Run:** 2026-11-24 11:10 UTC, Chromium, phone-sized screen, demo mode
 - **Result:** 10 / 10 checks passed
 - **Network requests inspected:** 7
 

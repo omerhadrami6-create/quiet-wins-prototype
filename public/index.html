@@ -142,7 +142,7 @@
       <div class="alert ok" id="end-msg" role="status" hidden></div>
       <div class="card gift">
         <p class="m0b"><strong>A creative gift, if you’d like one</strong></p>
-        <p class="hint">Story Studio can turn today’s small win into a short Quiet Wins story. It uses AI and asks you first. Your private writing is never included.</p>
+        <p class="hint">Story Studio can turn the activity you just did into a short Quiet Wins story. It asks you first. Your private note stays on this device and is never used.</p>
         <button type="button" class="btn ghost" id="end-gift">Make me a story</button>
       </div>
       <button type="button" class="btn primary" id="end-home">Back to home</button>
@@ -185,7 +185,16 @@
     <section id="s-consent" data-screen hidden>
       <p class="step">Story Studio · before you start</p>
       <h2 tabindex="-1">What happens to your words</h2>
-      <p>Story Studio turns a short win you type into a story. To do that, your words leave this device. Here is exactly what happens.</p>
+      <div class="card summary" id="cs-summary">
+        <p class="m0b"><strong>In short</strong></p>
+        <ul>
+          <li>Only the short win you type next is sent. Nothing else leaves this device.</li>
+          <li id="cs-sum-ai"></li>
+          <li>Our server does not keep your words.</li>
+        </ul>
+      </div>
+      <details class="more">
+        <summary>Read the full details</summary>
       <dl class="consent">
         <dt>What is sent</dt>
         <dd>Only the short win you type on the next screen (up to 300 characters), and the theme and voice you pick.</dd>
@@ -198,6 +207,7 @@
         <dt>What happens afterwards</dt>
         <dd>Our server does not keep your words once your story is returned. Safety records keep only the type of issue and the time, never your words, and are deleted after <span id="cs-days"></span> days. The story is only saved if you choose “Keep on this device”.</dd>
       </dl>
+      </details>
       <label class="check card"><input type="checkbox" id="cs-agree"> <span>I understand, and I choose to send my short win to create a story.</span></label>
       <div class="alert err" id="cs-error" role="alert" hidden></div>
       <button type="button" class="btn primary" id="cs-continue">Continue</button>
@@ -212,6 +222,7 @@
         <label class="field" for="win">Your quiet win (this will be sent)</label>
         <textarea id="win" maxlength="300" aria-describedby="win-hint win-count" placeholder="For example: I took a short walk today, even though my energy was low."></textarea>
         <div class="counter" id="win-count" aria-live="polite">0 / 300</div>
+        <div class="alert ok" id="win-prefill" role="status" hidden>We started this line from the activity you chose, not from your private note. Your note stays on this device. Change the line however you like.</div>
         <p class="hint" id="win-hint">Keep it short and general. Please don’t include names or private details.</p>
         <div class="alert warn" id="write-msg" role="alert" hidden></div>
         <fieldset>
@@ -288,8 +299,9 @@
       <div id="saved-stories"></div>
       <div class="row mt8">
         <button type="button" class="btn ghost" id="export-btn">Download a copy</button>
-        <button type="button" class="btn ghost" id="delete-all-btn">Delete everything</button>
+        <button type="button" class="btn ghost" id="delete-all-btn">Delete everything on this device</button>
       </div>
+      <div class="alert ok" id="saved-msg" role="status" hidden></div>
       <button type="button" class="btn link" data-go="home">Back to home</button>
     </section>
 
@@ -307,14 +319,13 @@
       <h3>We do not track</h3>
       <p>No accounts, cookies, analytics or advertising. We never record whether you contact a support service.</p>
       <h3>Delete everything</h3>
-      <p>You can remove everything saved on this device at any time.</p>
-      <button type="button" class="btn ghost" id="privacy-delete">Delete everything on this device</button>
-      <div class="alert ok" id="privacy-msg" role="status" hidden></div>
+      <p>You can download or remove everything saved on this device at any time, in one place: My saved writing.</p>
+      <button type="button" class="btn ghost" id="privacy-manage">Go to My saved writing</button>
       <button type="button" class="btn link" id="privacy-back">Back</button>
     </section>
   </main>
 
-  <footer class="foot">Quiet Wins prototype v2.0 · Parallel Universe Studios with MBIS5015 Group 13 · Sample content</footer>
+  <footer class="foot">Quiet Wins prototype v2.1 · Parallel Universe Studios with MBIS5015 Group 13 · Sample content</footer>
 </div>
 
 <dialog id="report-dialog" aria-labelledby="report-title">

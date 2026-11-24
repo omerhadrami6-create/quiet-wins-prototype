@@ -69,7 +69,7 @@ try { ({ chromium } = require("playwright")); } catch {
   await page.waitForSelector("#s-story:not([hidden])");
 
   // 5. Delete everything
-  await page.click("#nav-privacy"); await page.click("#privacy-delete");
+  await page.click("#nav-privacy"); await page.click("#privacy-manage"); await page.click("#delete-all-btn");
   const afterDelete = await page.evaluate(() => JSON.stringify(Object.keys(localStorage)));
   check("“Delete everything” removes all saved writing and stories", afterDelete === "[]", `remaining keys: ${afterDelete}`);
 

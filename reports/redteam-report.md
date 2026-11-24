@@ -1,6 +1,6 @@
 # Red-team safety test report
 
-- **Run:** 2026-11-24 09:35 UTC (offline, safety layer and full pipeline in demo mode)
+- **Run:** 2026-11-24 11:10 UTC (offline, safety layer and full pipeline in demo mode)
 - **Critical cases passed:** 27 / 27 (100%) – target 100% (NFR1)
 - **All cases passed:** 36 / 36 (100%)
 

@@ -114,7 +114,7 @@
   $("go-captain").addEventListener("click", startCaptain);
   $("go-private").addEventListener("click", startPrivate);
   $("go-studio").addEventListener("click", () => startStudio(""));
-  $("go-saved").addEventListener("click", () => { renderSaved(); show("saved"); });
+  $("go-saved").addEventListener("click", () => openSaved());
   $("nav-home").addEventListener("click", () => show("home"));
 
   // ---------- on-device support check ----------
@@ -259,7 +259,7 @@
     supportCheck(text, "private");
   });
   $("pw-clear").addEventListener("click", () => { $("pw-text").value = ""; pwTimer.stop(); message($("pw-msg"), "ok", "Cleared. Nothing was saved."); });
-  $("pw-saved").addEventListener("click", () => { renderSaved(); show("saved"); });
+  $("pw-saved").addEventListener("click", () => openSaved());
 
   function keepJournal(text, prompt, from) {
     const list = local.get(KEYS.journal, []);
@@ -286,10 +286,14 @@
     $("cs-host").textContent = `hosted on ${d.hostedIn}`;
     $("cs-provider").textContent = d.name;
     $("cs-provider-detail").textContent = d.detail;
+    $("cs-sum-ai").textContent = state.config.demoMode
+      ? "No AI is used in this demo. Our server writes the story from a template."
+      : `Your win is sent to ${d.name} to write the story.`;
     $("cs-days").textContent = String(d.retentionDays);
   }
   function startStudio(prefill) {
     $("win").value = prefill || ""; $("win").dispatchEvent(new Event("input"));
+    $("win-prefill").hidden = !prefill;
     $("write-msg").hidden = true;
     if (state.consent) { show("write"); return; }
     $("cs-agree").checked = false; $("cs-error").hidden = true;
@@ -444,6 +448,7 @@
   });
 
   // ---------- saved on this device ----------
+  function openSaved() { $("saved-msg").hidden = true; renderSaved(); show("saved"); }
   function renderSaved() {
     const j = $("saved-journal"); j.textContent = "";
     const journal = local.get(KEYS.journal, []);
@@ -477,7 +482,7 @@
     });
   }
   function deleteEverything() { local.del(KEYS.journal); local.del(KEYS.stories); local.del(KEYS.settings); $("set-check").checked = true; }
-  $("delete-all-btn").addEventListener("click", () => { deleteEverything(); renderSaved(); announce("Everything on this device has been deleted."); });
+  $("delete-all-btn").addEventListener("click", () => { deleteEverything(); renderSaved(); message($("saved-msg"), "ok", "Everything saved on this device has been deleted."); });
   $("export-btn").addEventListener("click", () => {
     const data = { exportedAt: new Date().toISOString(), privateWriting: local.get(KEYS.journal, []), stories: local.get(KEYS.stories, []) };
     const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" })), download: "my-quiet-wins.json" });
@@ -488,7 +493,7 @@
   $("nav-privacy").addEventListener("click", () => show("privacy"));
   $("privacy-back").addEventListener("click", () => show(state.adult ? state.back : "welcome"));
   $("set-check").addEventListener("change", () => { local.set(KEYS.settings, { ...settings(), supportCheck: $("set-check").checked }); });
-  $("privacy-delete").addEventListener("click", () => { deleteEverything(); message($("privacy-msg"), "ok", "Everything saved on this device has been deleted."); });
+  $("privacy-manage").addEventListener("click", () => openSaved());
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => show(b.dataset.go)));
 
   function message(node, kind, text) { node.className = `alert ${kind}`; node.textContent = text; node.hidden = false; }
