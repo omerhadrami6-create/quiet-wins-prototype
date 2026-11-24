@@ -286,6 +286,7 @@
     $("cs-host").textContent = `hosted on ${d.hostedIn}`;
     $("cs-provider").textContent = d.name;
     $("cs-provider-detail").textContent = d.detail;
+    if (state.config.demoMode) $("studio-tag").textContent = "Demo: no AI yet · asks you first";
     $("cs-sum-ai").textContent = state.config.demoMode
       ? "No AI is used in this demo. Our server writes the story from a template."
       : `Your win is sent to ${d.name} to write the story.`;

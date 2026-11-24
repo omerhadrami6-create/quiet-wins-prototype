@@ -22,7 +22,7 @@ SUS per tester: 77.5, 97.5, 57.5, 85.0, 77.5.
 
 | # | Problem found | Testers | Change in v2.1 |
 |---|---|---|---|
-| 1 | Consent screen too long on a phone; unclear whether AI or templates are used | 1, 3 | Three-line "In short" summary at the top, including whether AI is used. Full details stay one tap away under "Read the full details". |
+| 1 | Consent screen too long on a phone; unclear whether AI or templates are used | 1, 3 | Three-line "In short" summary at the top, including whether AI is used. Full details stay one tap away under "Read the full details". The home screen label now reads "Demo: no AI yet · asks you first" in demo mode. |
 | 2 | After Captain's Choice, the story offer made one tester think their private note would be used | 5 | Gift text now says the story starts from the activity, not the note. A note on the Story Studio screen explains where the suggested line came from. |
 | 3 | Two "Delete everything" buttons felt repetitive | 4 | One delete button, in My saved writing. The Privacy page links to it. |
 
