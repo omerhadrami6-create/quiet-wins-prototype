@@ -20,7 +20,7 @@ This pack lets another development team, such as the KOI app team or a contracto
 | Screenshots | `docs/screenshots/` |
 | AI provider setup (paid tier only) | `docs/GEMINI_KEY.md` |
 
-## 2. Test results (11 November 2026)
+## 2. Test results (updated 24 November 2026, version 2.1)
 
 | Test | Result | Status |
 |---|---|---|
@@ -32,7 +32,8 @@ This pack lets another development team, such as the KOI app team or a contracto
 | Response time with a live AI | Not measured | ⏳ Not run |
 | Accessibility, automated WCAG 2.2 AA scan | 0 violations on 15 screens | ✅ Pass |
 | Accessibility, manual (keyboard, screen reader, zoom) | Not yet done | 🟡 Partial |
-| Usability with 5 adults (SUS and the client’s respect and control measures) | Scheduled | ⏳ Not run |
+| Usability with 5 adults (SUS and the client’s respect and control measures) | SUS mean 79.0 (target 68); 24 of 25 tasks without help; respected, in control, no pressure and support findability 5 of 5; consent clarity 4 of 5; story felt personal 2 of 5 (demo templates). Details: `docs/USER_TESTING_RESULTS.md` | ✅ Pass, except story quality ❌ in demo mode |
+| Live check on phones (Android and iPhone) | All 7 journey steps work on the live site | ✅ Pass |
 | Cultural review of sample content | Waiting for the reviewer | ⏳ Pending |
 | Youth mental health review of support wording and phrase list | Waiting for the reviewer | ⏳ Pending |
 
@@ -41,6 +42,8 @@ This pack lets another development team, such as the KOI app team or a contracto
 - A false alarm on “5 kms” in the support check was removed.
 - The header wrapped badly on small phones; the layout was fixed.
 - The demo story’s grammar was wrong when a win was pre-filled; it was fixed.
+- Proverb cards repeated the symbol name, and demo stories could contain two colons; both fixed.
+- User testing (v2.1): the consent screen now opens with a three-line summary; the story offer after Captain’s Choice explains it does not use the private note; one “Delete everything” button; the home label says “Demo: no AI yet” in demo mode.
 
 ## 3. Third-party services and costs
 
@@ -51,7 +54,7 @@ This pack lets another development team, such as the KOI app team or a contracto
 | Vercel, Hobby plan | Hosting for the live prototype (server in Sydney) | $0; no card required; personal and non-commercial use | Vercel terms |
 | Render, free web service | Alternative hosting | $0. Sleeps after 15 minutes idle; 750 free hours a month | Render terms; no Australian region |
 | Render, paid instance | Pilot hosting that doesn’t sleep | From about USD 7 a month (studio to confirm current pricing) | Render terms |
-| Google Gemini API, **paid tier** (optional) | Story Studio writing | 2.5 Flash-Lite was about USD 0.10 per million input tokens and USD 0.40 per million output tokens (third-party summary, October 2026). About USD 0.0003 a story, or about USD 3 per 10,000 stories. Confirm on Google’s pricing page | Gemini API Additional Terms: no training on paid tier; 55-day abuse-monitoring retention |
+| Google Gemini API, **paid tier** (optional) | Story Studio writing | Gemini 2.5 Flash-Lite: USD 0.10 per million input tokens and USD 0.40 per million output tokens (Google’s pricing page, checked 24 November 2026). About USD 0.0003 a story, or about USD 3 per 10,000 stories | Gemini API Additional Terms: not used to improve Google’s products on paid services; prompts and responses logged “for a limited period of time” only to detect misuse and meet legal duties |
 | Browser speech (Listen) | Narration | Free | Built into the browser |
 | Playwright, axe-core (development only, not shipped) | Browser privacy and accessibility checks | Free | Apache 2.0, MPL 2.0 |
 
@@ -76,7 +79,7 @@ This pack lets another development team, such as the KOI app team or a contracto
 | Support wording not yet professionally reviewed | Wording may be unsuitable | Youth mental health review before any pilot |
 | Admin uses a shared code, not individual sign-in | Weak accountability | Proper sign-in with multi-factor authentication in the pilot |
 | Statistics, safety events and admin edits reset on restart | Lost review records | Add a database for the pilot |
-| Free hosting sleeps and is outside Australia | Slow first load; data location | Paid hosting; consider Australian hosting after the privacy impact assessment |
+| Free Vercel Hobby plan is for personal, non-commercial use, and admin records reset on restart | Not suitable for a public pilot | Paid plan or Australian host with a database, chosen after the privacy impact assessment |
 | Saved writing is stored unencrypted in the browser | Others with access to the device could read it | Optional device passcode or encrypted storage in the mobile app |
 | Draft regulations may change (e.g. the Children’s Online Privacy Code) | Rework | Adults only for now; review the rules before any expansion |
 
@@ -94,14 +97,14 @@ This pack lets another development team, such as the KOI app team or a contracto
 | Story Studio with consent screen, safety pipeline, demo mode | A paid AI account, live testing and quality tuning (small cost plus developer time) |
 | Admin console for content approval and reports | Proper admin sign-in, a database, audit trail |
 | Swappable AI providers and a paid-tier guard | Licensed narration voice (optional) |
-| Tests, red-team, privacy and accessibility checks | Manual accessibility testing, usability testing, penetration test |
+| Tests, red-team, privacy and accessibility checks | Manual accessibility testing, usability testing with the real audience, penetration test |
 | API specification for the KOI app | Integration into the mobile app (KOI team) |
 | Documentation for privacy, data and providers | Legal review, privacy impact assessment, privacy policy (funding) |
 | | Younger users: only after legal, privacy and youth-safeguarding advice |
 
 ## 7. Recommended next development steps
 1. Studio confirms the cultural reviewer and the youth mental health reviewer, and approves or replaces the sample content.
-2. Run usability testing with 5 adults using `docs/TESTING_KIT.md`.
+2. Repeat usability testing with people from the real audience, using `docs/TESTING_KIT.md` (round 1 with 5 adults is done: `docs/USER_TESTING_RESULTS.md`).
 3. Decide on the AI provider. If approved: open a paid account, set `AI_PAID_TIER_CONFIRMED=true`, run the live red-team and review story quality with the studio.
 4. Add a database and proper admin sign-in; move to paid hosting.
 5. Share `docs/API.md` with the KOI team and agree how Captain’s Choice and the Story Studio appear in the app.

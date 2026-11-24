@@ -23,7 +23,7 @@ Settings and wording the app needs.
   "demoMode": true,
   "sampleContent": true,
   "support": { "title":"...", "message":"...", "services":[{"name":"Lifeline","phone":"13 11 14","tel":"131114","note":"24-hour crisis support"}], "emergency":"...", "note":"..." },
-  "storyStudioData": { "name":"No AI service (demo mode)", "detail":"...", "hostedIn":"Render (Singapore)", "retentionDays":90 }
+  "storyStudioData": { "name":"No AI service (demo mode)", "detail":"...", "hostedIn":"Vercel in Sydney, Australia", "retentionDays":90 }
 }
 ```
 

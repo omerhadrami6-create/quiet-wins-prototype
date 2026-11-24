@@ -17,9 +17,9 @@ Until approval, leave `AI_PROVIDER=mock` and `AI_PAID_TIER_CONFIRMED=false`. Eve
 5. Restart. The terminal should show `Story Studio AI: gemini (key found, paid tier confirmed)`, and the consent screen will name “Google Gemini API (paid tier)” with its data terms.
 6. Run `npm run redteam -- --live <address> --code <code>`. Every critical case must pass before anyone else uses it.
 
-## What Google’s paid terms say (checked 11 November 2026; re-check before use)
+## What Google’s paid terms say (checked 24 November 2026; re-check before use)
 - Prompts and responses are **not used to improve Google’s products**.
-- They are **kept for 55 days** to detect misuse. Authorised Google staff may review them if a project shows suspicious activity.
+- They are logged **“for a limited period of time”**, only to detect misuse and meet legal or regulatory duties. The terms give no exact number of days, so confirm it before a pilot.
 - Data may be stored or cached **in any country** where Google operates.
 
 ## Keep the key safe

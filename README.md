@@ -73,7 +73,7 @@ The full walkthrough, and what is functional versus simulated, is in [docs/JOURN
 |---|---|
 | `AI_PROVIDER` | `mock` (demo, default), `gemini`, `openai` or `anthropic` |
 | `AI_PAID_TIER_CONFIRMED` | Must be `true` before any live AI is used. Set it only once the studio has approved a **paid, no-training** account |
-| `HOSTING_LOCATION` | Shown on the consent screen, e.g. `Render (Singapore)` |
+| `HOSTING_LOCATION` | Shown on the consent screen, e.g. `Vercel in Sydney, Australia` |
 | `ACCESS_CODE` / `ADMIN_CODE` | Tester code and admin code. **Change the admin code before going online** |
 | `ALLOW_SAMPLE_CONTENT` | `true` while using sample content; `false` once the studio has approved its own |
 | `SAFETY_LOG_RETENTION_DAYS` | Default 90 |
@@ -90,7 +90,6 @@ scripts/           red-team, privacy check, load test, SUS calculator
 docs/              handover, privacy, API, journey, architecture, diagrams, screenshots
 reports/           test reports
 ```
-
 
 ## 8. Ownership
 See [NOTICE.md](NOTICE.md). The repository should stay **private** until ownership and licensing are agreed with Parallel Universe Studios.

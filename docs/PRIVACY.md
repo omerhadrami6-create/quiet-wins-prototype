@@ -23,7 +23,7 @@ Prepared in response to client feedback point 4. Applies to prototype v2.0. **No
 | Story returned to the user | After Story Studio | Server → browser | `localStorage` only if the user presses “Keep on this device” | Until the user deletes it | As above |
 | Reported story | User presses “Report story” | Server | Server memory (admin review) | Deleted after `SAFETY_LOG_RETENTION_DAYS` (default 90); immediately on server restart in this prototype | Studio admin; restart clears |
 | IP address | Every request | Server (rate limiting) | Server memory only, 10-minute window | 10 minutes | Automatic |
-| Hosting provider request logs | Every request | Render (if hosted online) | Render’s platform logs | Per Render’s terms; the studio should confirm | Render account settings |
+| Hosting provider request logs | Every request | Vercel | Vercel runtime logs (request path, status, time, region, browser type; never request bodies) | 1 hour on the Hobby plan (Vercel docs, checked 24 November 2026) | Automatic |
 
 ## 3. Safety and system logs: what is (and isn’t) in them
 
@@ -39,9 +39,9 @@ Prepared in response to client feedback point 4. Applies to prototype v2.0. **No
 
 | Provider | Role | Data it receives | Retention and access | Location |
 |---|---|---|---|---|
-| **Google Gemini API, paid tier** (only if the studio approves and `AI_PAID_TIER_CONFIRMED=true`) | Writes the Story Studio story | The user’s short win, theme and voice, plus approved world notes and the proverb meaning. Never private writing | **Not used to train models** on paid services. Prompts and responses are kept for **55 days** to detect misuse. Authorised Google staff may review them only if a project shows suspicious activity (Google, *Gemini API Additional Terms* and *Usage policies*, checked 11 November 2026) | May be stored or cached in **any country** where Google operates |
+| **Google Gemini API, paid tier** (only if the studio approves and `AI_PAID_TIER_CONFIRMED=true`) | Writes the Story Studio story | The user’s short win, theme and voice, plus approved world notes and the proverb meaning. Never private writing | **Not used to train models** on paid services. Prompts and responses are logged **“for a limited period of time”**, only to detect misuse and meet legal or regulatory duties (Google, *Gemini API Additional Terms*, checked 24 November 2026). No exact number of days is stated, so confirm it in the data processing terms before a pilot | May be stored or cached in **any country** where Google operates |
 | **Google Gemini API, unpaid (free) tier** | **Not permitted** by the client | n/a | On unpaid services Google uses submitted content to improve its products, and human reviewers may read it | n/a |
-| **Vercel** (current live prototype) | Runs the server and serves the screens | Requests to the server, including Story Studio text in transit | Platform request logs per Vercel’s terms (studio to confirm). Function memory is temporary | Server functions in **Sydney, Australia** (`syd1`); screens served from Vercel’s global network |
+| **Vercel** (current live prototype) | Runs the server and serves the screens | Requests to the server, including Story Studio text in transit | Runtime logs kept for 1 hour on the Hobby plan. Function memory is temporary | Server functions in **Sydney, Australia** (`syd1`); screens served from Vercel’s global network |
 | **Render** (alternative host) | Runs the server | Requests to the server, including Story Studio text in transit | Platform logs per Render’s terms (studio to confirm) | Regions: Oregon, Ohio, Virginia, Frankfurt or Singapore. **No Australian region** (Render docs, checked 11 November 2026) |
 | **The user’s browser** | Runs everything else | Private writing and kept items | Until deleted | The user’s device |
 
@@ -66,5 +66,5 @@ Prepared in response to client feedback point 4. Applies to prototype v2.0. **No
 - Other security headers: `nosniff`, `no-referrer`, and a block on being framed by other sites.
 - API keys only in environment variables. Admin and tester codes are checked with constant-time comparison.
 - Request size limit (8 KB), per-user and daily rate limits.
-- HTTPS when hosted on Render.
+- HTTPS on Vercel (and on Render, if used).
 - **Pilot steps:** proper admin sign-in with multi-factor authentication, a database with encryption at rest, a privacy impact assessment, penetration testing, and the youth mental health review above.
