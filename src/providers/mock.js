@@ -34,7 +34,9 @@ function storyFrom({ text, theme, world, proverb, voiceId }) {
   }[theme.id] || "You stayed with it, and the moment became yours.";
   const body = [
     opening,
-    /^you\b/.test(win) ? `Then, quietly, ${win}.` : `Then something quiet happened: ${win}.`,
+    /^you\b/.test(win) ? `Then, quietly, ${win}.`
+      : win.includes(":") ? `Then something quiet happened. ${win.charAt(0).toUpperCase()}${win.slice(1)}.`
+      : `Then something quiet happened: ${win}.`,
     "Maybe nobody clapped. Maybe the world kept moving as if nothing had changed. But something did change.",
     middle,
     "This is what a quiet win looks like: small to everyone else, enormous to the one who earned it. Hold onto it. It is proof of the strength you already carry.",

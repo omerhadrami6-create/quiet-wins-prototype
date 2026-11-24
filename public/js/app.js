@@ -213,6 +213,7 @@
     const pv = pick(state.content.proverbs);
     $("end-pv-title").textContent = pv.title;
     $("end-pv-text").textContent = pv.text;
+    $("end-pv-text").hidden = repeatsTitle(pv.text, pv.title);
     $("end-pv-meaning").textContent = pv.meaning;
     $("end-pv-source").textContent = "Source: " + pv.source;
     setStatus($("end-pv-status"), pv.status);
@@ -346,6 +347,13 @@
     node.textContent = status === "approved" ? "Approved" : "Sample · pending cultural review";
     node.classList.toggle("approved", status === "approved");
   }
+  // Symbols such as "Aya (the fern)" have no separate saying, so their text only repeats the title.
+  function repeatsTitle(text, title) {
+    const words = (v) => String(v || "").toLowerCase().replace(/[^\p{L}\s]/gu, " ").split(/\s+/).filter((w) => w && w !== "the");
+    const t = new Set(words(title));
+    const w = words(text);
+    return w.length > 0 && w.every((x) => t.has(x));
+  }
   function renderStory(fromSaved) {
     const s = state.story;
     $("story-label").textContent = (s.demo ? "◇ " : "✦ ") + s.label;
@@ -356,6 +364,7 @@
     $("pv-title").textContent = s.proverb.title;
     $("pv-orig").hidden = !s.proverb.original; $("pv-orig").textContent = s.proverb.original || "";
     $("pv-text").textContent = s.proverb.text;
+    $("pv-text").hidden = repeatsTitle(s.proverb.text, s.proverb.title);
     $("pv-meaning").textContent = s.proverb.meaning;
     $("pv-link").textContent = s.proverbLink || "";
     $("pv-source").textContent = "Source: " + s.proverb.source;

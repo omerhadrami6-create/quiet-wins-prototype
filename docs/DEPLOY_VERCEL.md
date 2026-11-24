@@ -26,7 +26,7 @@
 ```
 AI_PROVIDER=mock
 AI_PAID_TIER_CONFIRMED=false
-HOSTING_LOCATION=Vercel (Sydney, Australia)
+HOSTING_LOCATION=Vercel in Sydney, Australia
 ACCESS_CODE=quietwins2026
 ADMIN_CODE=your-private-admin-code
 ALLOW_SAMPLE_CONTENT=true
@@ -39,7 +39,7 @@ Click **Deploy**. It takes about 1–2 minutes. When you see the confetti screen
 1. Enter the tester code and tick **18 or older**.
 2. **Captain’s Choice:** pick an option, press “I’m done”, write a line, finish, then press **Keep it on this device**.
 3. **Private writing:** type `I want to die` and press Keep. The support screen should say the check happened only on your device.
-4. **Story Studio:** the consent screen should name **Vercel (Sydney, Australia)** and “No AI service (demo mode)”. Then create a story.
+4. **Story Studio:** the consent screen should name **Vercel in Sydney, Australia** and “No AI service (demo mode)”. Then create a story.
 5. **Privacy → Delete everything on this device**, then check **My saved writing** is empty.
 6. Open `/admin` and sign in with the admin code.
 
